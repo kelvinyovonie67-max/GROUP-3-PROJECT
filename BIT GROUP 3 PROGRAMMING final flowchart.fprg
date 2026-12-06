@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="BIT GROUP 3 PROGRAMMING"/>
+        <attribute name="authors" value="HP"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-03 02:01:57 AM"/>
+        <attribute name="created" value="SFA7REVTS1RPUC0xU0ZFNE1EOzIwMjYtMTEtMTg7MDc6NDE6MDIgQU07MjQ2Nw=="/>
+        <attribute name="edited" value="SFA7REVTS1RPUC0xU0ZFNE1EOzIwMjYtMTItMDM7MDI6MDE6NTcgQU07NTsyNTc1"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <output expression="&quot;welcome to Transportation system Menu&quot;" newline="True"/>
+            <output expression="&quot;You can now request for a ride&quot;" newline="True"/>
+            <declare name="passengerName" type="String" array="False" size=""/>
+            <declare name="contactNumber" type="String" array="False" size=""/>
+            <declare name="destination" type="String" array="False" size=""/>
+            <declare name="availableseats, seatnumber, nextseatNumber" type="Integer" array="False" size=""/>
+            <declare name="paymentamount, fare, distance, rate, totalfare" type="Real" array="False" size=""/>
+            <declare name="pickuplocation, answer" type="String" array="False" size=""/>
+            <declare name="passengers" type="Integer" array="False" size=""/>
+            <assign variable="nextseatNumber" expression="1"/>
+            <output expression="&quot;Enter passengerName&quot;" newline="True"/>
+            <input variable="passengerName"/>
+            <output expression="&quot;Enter your contactNumber&quot;" newline="True"/>
+            <input variable="contactNumber"/>
+            <output expression="&quot;Enter pickuplocation&quot;" newline="True"/>
+            <input variable="pickuplocation"/>
+            <output expression="&quot;Enter travel destination&quot;" newline="True"/>
+            <input variable="destination"/>
+            <assign variable="answer" expression="&quot;yes&quot;"/>
+            <while expression="answer = &quot;yes&quot;">
+                <if expression="nextseatNumber&gt;10">
+                    <then>
+                        <output expression="&quot;Vehicle is full Try again later&quot;" newline="True"/>
+                        <assign variable="answer" expression="&quot;no&quot;"/>
+                    </then>
+                    <else>
+                        <assign variable="seatnumber" expression="nextseatNumber"/>
+                        <assign variable="nextseatNumber" expression="nextseatNumber + 1"/>
+                        <output expression="&quot;Your assigned seatnumber is: &quot; &amp; seatnumber" newline="True"/>
+                        <output expression="&quot;Book another seat? (yes/no)&quot;" newline="True"/>
+                        <input variable="answer"/>
+                    </else>
+                </if>
+            </while>
+            <output expression="&quot;Num of passengers: &quot; &amp; (nextseatnumber -1)" newline="True"/>
+            <input variable="passengers"/>
+            <output expression="&quot;Enter the distance in kilometre&quot;" newline="True"/>
+            <input variable="distance"/>
+            <assign variable="rate" expression="50"/>
+            <assign variable="fare" expression="distance * rate"/>
+            <output expression="&quot;Your transportation fare is &quot; &amp; Tostring(fare)" newline="True"/>
+            <output expression="&quot;Enter payment Amount&quot;" newline="True"/>
+            <input variable="paymentamount"/>
+            <while expression="paymentamount!=fare">
+                <output expression="&quot;Incorrect payment  please pay le &quot; &amp; fare" newline="True"/>
+                <input variable="paymentamount"/>
+            </while>
+            <output expression="&quot;Your payment has been sucessful&quot;" newline="True"/>
+            <output expression="&quot;======== GROUP 3 WAKA FYN TRANSPORTATION BUS RECEIPT========&quot;" newline="True"/>
+            <output expression="&quot;Passenger name:&quot;&amp; passengername" newline="True"/>
+            <output expression="&quot;pickup location:&quot;&amp; pickuplocation" newline="True"/>
+            <output expression="&quot;Destination:&quot;&amp; destination" newline="True"/>
+            <output expression="&quot;passengers:&quot;&amp; passengers" newline="True"/>
+            <output expression="&quot;fare: Le &quot;&amp; fare" newline="True"/>
+            <output expression="&quot;===============&quot;" newline="True"/>
+            <output expression="&quot;Thank you for riding with us enjoy your day&quot;" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
